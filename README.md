@@ -57,4 +57,4 @@ Por último, para abrir interfaz de Streamlit con calculadora interactiva para i
 
 ```bash
  streamlit run app.py
-```s
+```
