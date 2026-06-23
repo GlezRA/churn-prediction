@@ -2,6 +2,8 @@
 
 Este proyecto implementa un sistema de Machine Learning para predecir la fuga de clientes (churn) en una empresa de telecomunicaciones. Incluye desde el preprocesamiento automatizado y el entrenamiento de modelos, hasta una interfaz web interactiva lista para producción.
 
+Trabajo realizado con Python 3.11.15
+
 ---
 
 ## Estructura del Proyecto
@@ -11,9 +13,9 @@ El proyecto sigue una arquitectura modular y limpia:
 ```text
 ├── models/               # Pipelines y modelos entrenados (.pkl)
 ├── notebooks/            
-    ├── analisis.py       # Notebook de Jupyter para EDA y análisis
+    ├── analisis.ipynb       # Notebook de Jupyter para EDA y análisis
 ├── src/                  # Código fuente
-│   ├── train.py          # Script de entrenamiento, evaluación e
+│   ├── train.py          # Script de entrenamiento, evaluación e inferencia
 ├── app.py                # Interfaz web interactiva (Streamlit)
 └── requirements.txt      # Dependencias del proyecto con versiones fijas
 
@@ -23,9 +25,9 @@ El proyecto sigue una arquitectura modular y limpia:
 ```bash
 pip install -r requirements.txt
 
-## Flujo de trabajo:
+## El Jupyter Notebook incluido en el repositorio proporciona un tutorial del flujo de trabajo a seguir con todas las funciones disponibles. Por separado, estas funciones son las siguientes.
  
-Para limpiar los datos
+Para cargar y limpiar los datos con los que se entrena al modelo
 
 ```bash
 load_and_clean_data('../data/clientes.csv')
@@ -45,4 +47,9 @@ Para predecir la posibilidad de churn en un cliente nuevo cuyos datos se pasan c
 
 ```bash
 pred, prob = predict_churn(nuevo_cliente)
+
+Por último, para abrir interfaz de Streamlit con calculadora interactiva para inferir nuevas predicciones hay que escribir en terminal Linux
+
+```bash
+ streamlit run app.py
 
